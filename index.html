@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Outcomes to Assignments Mapping Flow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    @keyframes pulse-flow {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .animate-flow {
+      stroke-dasharray: 8 6;
+      animation: pulse-flow 1.2s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen p-4 sm:p-6 lg:p-8">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const INITIAL_DATA = {
+  "assignments": [
+    {
+      "id": "asg-1",
+      "titleKo": "Assignment 1: 서로 알아가기 디지털 스토리",
+      "titleEn": "Assignment 1: Let's Get to Know Each Other Digital Story",
+      "weightText": "Part of 15%",
+      "numericWeight": 3,
+      "isFormative": false,
+      "timelineText": "Week 1",
+      "startWeek": 1,
+      "dueWeek": 1,
+      "isOngoing": false,
+      "learningOutcomes": [
+        "LO4"
+      ],
+      "category": "intro",
+      "descriptionKo": "수업 첫주 동료들과 아이덴티티를 공유하기 위한 디지털 미디어 기반 자기소개 스토리 제작",
+      "descriptionEn": "Creating an introductory digital narrative to share identity with peers in Week 1"
+    },
+    {
+      "id": "asg-2",
+      "titleKo": "Assignment 2: 키워드 토론 & 최종 성찰",
+      "titleEn": "Assignment 2: Keyword Discussions & Final Reflection",
+      "weightText": "20%",
+      "numericWeight": 20,
+      "isFormative": false,
+      "timelineText": "Ongoing (Weeks 1–13) / Final due Week 13",
+      "startWeek": 1,
+      "dueWeek": 13,
+      "isOngoing": true,
+      "learningOutcomes": [
+        "LO1",
+        "LO3"
+      ],
+      "category": "discussion",
+      "descriptionKo": "매주 주요 디자인 키워드에 대해 토론하고, 13주차에 전체 학기 학습 성찰 보고서 제출",
+      "descriptionEn": "Weekly discussions on design keywords culminating in a final reflection submission in Week 13"
+    },
+    {
+      "id": "asg-3",
+      "titleKo": "Assignment 3: 디자인 플레이 실습",
+      "titleEn": "Assignment 3: Playing with Design",
+      "weightText": "15%",
+      "numericWeight": 15,
+      "isFormative": false,
+      "timelineText": "End of Week 5",
+      "startWeek": 2,
+      "dueWeek": 5,
+      "isOngoing": false,
+      "learningOutcomes": [
+        "LO2",
+        "LO4"
+      ],
+      "category": "practice",
+      "descriptionKo": "기초 디자인 원리와 디지털 미디어를 탐구하며 실험적인 그래픽 및 레이아웃 과제 수행",
+      "descriptionEn": "Hands-on experimentation exploring foundational design principles and digital tools"
+    },
+    {
+      "id": "asg-4",
+      "titleKo": "Assignment 4: 디자인 프로젝트 1단계: 제안서",
+      "titleEn": "Assignment 4: Design Project Phase 1: Proposal",
+      "weightText": "0% (Formative)",
+      "numericWeight": 0,
+      "isFormative": true,
+      "timelineText": "End of Week 7",
+      "startWeek": 6,
+      "dueWeek": 7,
+      "isOngoing": false,
+      "learningOutcomes": [
+        "LO3",
+        "LO4"
+      ],
+      "category": "project",
+      "descriptionKo": "최종 프로젝트 주제 및 스토리라인 제안서 작성 (형성평가, 피드백 기반 개선용)",
+      "descriptionEn": "Formative proposal outlining project scope and narrative concept for initial direction feedback"
+    },
+    {
+      "id": "asg-5",
+      "titleKo": "Assignment 5: 디자인 프로젝트 1단계: 동료 피드백",
+      "titleEn": "Assignment 5: Design Project Phase 1: Peer Feedback",
+      "weightText": "Part of 15%",
+      "numericWeight": 4,
+      "isFormative": false,
+      "timelineText": "End of Week 7",
+      "startWeek": 7,
+      "dueWeek": 7,
+      "isOngoing": false,
+      "learningOutcomes": [
+        "LO1",
+        "LO3"
+      ],
+      "category": "feedback",
+      "descriptionKo": "동료들의 제안서에 대해 건설적 피드백을 작성하고 비판적 분석을 제공",
+      "descriptionEn": "Providing structured peer reviews and critical commentary on classmates' Phase 1 proposals"
+    },
+    {
+      "id": "asg-6",
+      "titleKo": "Assignment 6: 디자인 프로젝트 2단계: 커리큘럼 사용자 가이드 초안",
+      "titleEn": "Assignment 6: Design Project Phase 2: Curriculum User Guide Draft",
+      "weightText": "5%",
+      "numericWeight": 5,
+      "isFormative": false,
+      "timelineText": "End of Week 9",
+      "startWeek": 8,
+      "dueWeek": 9,
+      "isOngoing": false,
+      "learningOutcomes": [
+        "LO1",
+        "LO2",
+        "LO5"
+      ],
+      "category": "project",
+      "descriptionKo": "교육과정 가이드의 1차 드래프트 작성 및 UX/UI 레이아웃 구성",
+      "descriptionEn": "Drafting the learner-centered curriculum user guide and initial UI layout design"
+    },
+    {
+      "id": "asg-7",
+      "titleKo": "Assignment 7: 디자인 프로젝트 2단계: 그룹 피드백",
+      "titleEn": "Assignment 7: Design Project Phase 2: Group Feedback",
+      "weightText": "5%",
+      "numericWeight": 5,
+      "isFormative": false,
+      "timelineText": "End of Week 11",
+      "startWeek": 10,
+      "dueWeek": 11,
+      "isOngoing": false,
+      "learningOutcomes": [
+        "LO1",
+        "LO3"
+      ],
+      "category": "feedback",
+      "descriptionKo": "그룹 단위로 가이드 초안을 상호 검토하고 구체적인 개선 아이디어를 공유",
+      "descriptionEn": "Interactive group review session offering targeted suggestions for guide refinement"
+    },
+    {
+      "id": "asg-8",
+      "titleKo": "Assignment 8: 디자인 프로젝트 3단계: 최종 프로젝트 (작품 및 동료 성찰)",
+      "titleEn": "Assignment 8: Design Project Phase 3: Final Project (Product & Peer Reflection)",
+      "weightText": "40%",
+      "numericWeight": 40,
+      "isFormative": false,
+      "timelineText": "End of Week 13",
+      "startWeek": 11,
+      "dueWeek": 13,
+      "isOngoing": false,
+      "learningOutcomes": [
+        "LO1",
+        "LO2",
+        "LO3",
+        "LO4",
+        "LO5"
+      ],
+      "category": "project",
+      "descriptionKo": "학기 종합 최종 결과물 산출, 전체 LO의 총체적 적용 및 동료 성찰 제출",
+      "descriptionEn": "Cap-stone final submission combining product output, holistic LO integration, and reflection"
+    },
+    {
+      "id": "asg-9",
+      "titleKo": "Assignment 9: 디자인 프로젝트 평가 코멘트",
+      "titleEn": "Assignment 9: Comment on Design Projects",
+      "weightText": "Part of 15%",
+      "numericWeight": 8,
+      "isFormative": false,
+      "timelineText": "Week 13",
+      "startWeek": 13,
+      "dueWeek": 13,
+      "isOngoing": false,
+      "learningOutcomes": [
+        "LO1",
+        "LO3"
+      ],
+      "category": "feedback",
+      "descriptionKo": "동료들의 최종 프로젝트 결과물 전시물에 대한 종합 리뷰 및 평가 코멘트 작성",
+      "descriptionEn": "Writing final constructive commentary and evaluation for peer project showcase"
+    }
+  ],
+  "los": [
+    {
+      "id": "LO1",
+      "code": "LO1",
+      "titleKo": "디자인 개념, 키워드 및 교육과정에 대한 비판적 이해와 개인적 성찰 능력",
+      "titleEn": "Critical understanding and personal reflection on design concepts and curriculum",
+      "descriptionKo": "디자인 개념, 키워드 및 교육과정에 대한 비판적 이해와 개인적 성찰 능력",
+      "descriptionEn": "Critical understanding and personal reflection on design concepts and curriculum",
+      "color": "#3B82F6",
+      "accentBg": "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800",
+      "badgeBorder": "border-blue-500"
+    },
+    {
+      "id": "LO2",
+      "code": "LO2",
+      "titleKo": "디자인 시각적 원리 및 구조적 프레임워크 실습 및 응용",
+      "titleEn": "Hands-on practice and application of visual design principles and frameworks",
+      "descriptionKo": "디자인 시각적 원리 및 구조적 프레임워크 실습 및 응용",
+      "descriptionEn": "Hands-on practice and application of visual design principles and frameworks",
+      "color": "#8B5CF6",
+      "accentBg": "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-800",
+      "badgeBorder": "border-purple-500"
+    },
+    {
+      "id": "LO3",
+      "code": "LO3",
+      "titleKo": "동료 피드백 교환, 토론 참여 및 협업을 통한 학습 개선",
+      "titleEn": "Exchanging constructive peer feedback, ongoing discussions, and collaborative iteration",
+      "descriptionKo": "동료 피드백 교환, 토론 참여 및 협업을 통한 학습 개선",
+      "descriptionEn": "Exchanging constructive peer feedback, ongoing discussions, and collaborative iteration",
+      "color": "#EC4899",
+      "accentBg": "bg-pink-500/10 text-pink-600 dark:text-pink-400 border-pink-200 dark:border-pink-800",
+      "badgeBorder": "border-pink-500"
+    },
+    {
+      "id": "LO4",
+      "code": "LO4",
+      "titleKo": "디지털 미디어, 스토리텔링 및 시각 매체를 활용한 아이디어 표현",
+      "titleEn": "Communicating narrative and ideas using digital media and visual storytelling",
+      "descriptionKo": "디지털 미디어, 스토리텔링 및 시각 매체를 활용한 아이디어 표현",
+      "descriptionEn": "Communicating narrative and ideas using digital media and visual storytelling",
+      "color": "#10B981",
+      "accentBg": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800",
+      "badgeBorder": "border-emerald-500"
+    },
+    {
+      "id": "LO5",
+      "code": "LO5",
+      "titleKo": "학습자 중심의 커리큘럼 가이드 작성 및 최종 프로토타입 디자인",
+      "titleEn": "Learner-centered curriculum guide design and prototype user experience",
+      "descriptionKo": "학습자 중심의 커리큘럼 가이드 작성 및 최종 프로토타입 디자인",
+      "descriptionEn": "Learner-centered curriculum guide design and prototype user experience",
+      "color": "#F59E0B",
+      "accentBg": "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-800",
+      "badgeBorder": "border-amber-500"
+    }
+  ]
+};
+
+    function App() {
+      const [data, setData] = React.useState(INITIAL_DATA);
+      const [lang] = React.useState('en');
+      const [hoveredAsg, setHoveredAsg] = React.useState(null);
+      const [hoveredLo, setHoveredLo] = React.useState(null);
+      const [pinned, setPinned] = React.useState(null);
+      const [animatePulse, setAnimatePulse] = React.useState(true);
+      const [selectedLoFilter, setSelectedLoFilter] = React.useState('ALL');
+
+      const containerRef = React.useRef(null);
+      const asgRefs = React.useRef({});
+      const loRefs = React.useRef({});
+
+      const [paths, setPaths] = React.useState([]);
+
+      const activeAsgId = pinned?.type === 'asg' ? pinned.id : hoveredAsg;
+      const activeLoId = pinned?.type === 'lo' ? pinned.id : hoveredLo;
+
+      // Recalculate SVG Bezier paths accurately
+      const updatePaths = React.useCallback(() => {
+        if (!containerRef.current) return;
+        const containerRect = containerRef.current.getBoundingClientRect();
+        const newPaths = [];
+
+        data.assignments.forEach((asg) => {
+          const asgEl = asgRefs.current[asg.id];
+          if (!asgEl) return;
+          const asgRect = asgEl.getBoundingClientRect();
+
+          asg.learningOutcomes.forEach((loId) => {
+            const loEl = loRefs.current[loId];
+            if (!loEl) return;
+            const loRect = loEl.getBoundingClientRect();
+            const loObj = data.los.find((l) => l.id === loId);
+            if (!loObj) return;
+
+            // Determine if side-by-side or stacked
+            const isSideBySide = asgRect.left >= loRect.right - 20;
+
+            let startX, startY, endX, endY, pathD;
+
+            if (isSideBySide) {
+              startX = loRect.right - containerRect.left;
+              startY = loRect.top + loRect.height / 2 - containerRect.top;
+
+              endX = asgRect.left - containerRect.left;
+              endY = asgRect.top + asgRect.height / 2 - containerRect.top;
+
+              const dx = Math.abs(endX - startX) * 0.5;
+              pathD = `M ${startX} ${startY} C ${startX + dx} ${startY}, ${endX - dx} ${endY}, ${endX} ${endY}`;
+            } else {
+              startX = loRect.left + loRect.width / 2 - containerRect.left;
+              startY = loRect.bottom - containerRect.top;
+
+              endX = asgRect.left + asgRect.width / 2 - containerRect.left;
+              endY = asgRect.top - containerRect.top;
+
+              const dy = Math.abs(endY - startY) * 0.5;
+              pathD = `M ${startX} ${startY} C ${startX} ${startY + dy}, ${endX} ${endY - dy}, ${endX} ${endY}`;
+            }
+
+            newPaths.push({
+              id: `${loId}-${asg.id}`,
+              loId,
+              asgId: asg.id,
+              pathD,
+              color: loObj.color,
+            });
+          });
+        });
+
+        setPaths(newPaths);
+      }, [data]);
+
+      React.useEffect(() => {
+        updatePaths();
+
+        const t1 = setTimeout(updatePaths, 50);
+        const t2 = setTimeout(updatePaths, 200);
+        const t3 = setTimeout(updatePaths, 500);
+        const t4 = setTimeout(updatePaths, 1000);
+        const t5 = setTimeout(updatePaths, 2000);
+
+        window.addEventListener('resize', updatePaths);
+        window.addEventListener('load', updatePaths);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(updatePaths);
+        }
+
+        let resizeObserver = null;
+        if (containerRef.current && typeof window.ResizeObserver !== 'undefined') {
+          resizeObserver = new ResizeObserver(() => updatePaths());
+          resizeObserver.observe(containerRef.current);
+        }
+
+        return () => {
+          window.removeEventListener('resize', updatePaths);
+          window.removeEventListener('load', updatePaths);
+          clearTimeout(t1);
+          clearTimeout(t2);
+          clearTimeout(t3);
+          clearTimeout(t4);
+          clearTimeout(t5);
+          if (resizeObserver) resizeObserver.disconnect();
+        };
+      }, [updatePaths, lang, selectedLoFilter]);
+
+      const isPathActive = (asgId, loId) => {
+        if (selectedLoFilter !== 'ALL' && loId !== selectedLoFilter) return false;
+        if (!activeAsgId && !activeLoId) return true;
+        if (activeAsgId && activeLoId) return asgId === activeAsgId && loId === activeLoId;
+        if (activeAsgId) return asgId === activeAsgId;
+        if (activeLoId) return loId === activeLoId;
+        return false;
+      };
+
+      const isAsgActive = (asg) => {
+        if (selectedLoFilter !== 'ALL' && !asg.learningOutcomes.includes(selectedLoFilter)) return false;
+        if (!activeAsgId && !activeLoId) return true;
+        if (activeAsgId) return asg.id === activeAsgId;
+        if (activeLoId) return asg.learningOutcomes.includes(activeLoId);
+        return false;
+      };
+
+      const isLoActive = (loId) => {
+        if (selectedLoFilter !== 'ALL' && loId !== selectedLoFilter) return false;
+        if (!activeAsgId && !activeLoId) return true;
+        if (activeLoId) return loId === activeLoId;
+        if (activeAsgId) {
+          const asg = data.assignments.find((a) => a.id === activeAsgId);
+          return asg ? asg.learningOutcomes.includes(loId) : false;
+        }
+        return false;
+      };
+
+      return (
+        <div className="max-w-7xl mx-auto space-y-6">
+          {/* Main Graph Card */}
+          <div 
+            ref={containerRef}
+            className="relative bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xl min-h-[680px] overflow-hidden"
+          >
+            {/* Header / Controls inside Card */}
+            <div className="relative z-20 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200">
+              <div>
+                <div className="flex items-center space-x-2">
+                  <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 border border-blue-300 uppercase">
+                    Interactive Node Graph
+                  </span>
+                  <span className="text-xs text-slate-500 font-medium">
+                    Hover or click cards to trace linkages.
+                  </span>
+                </div>
+                <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 uppercase tracking-wide">
+                  Learning Outcomes to Assignments Mapping Flow
+                </h1>
+              </div>
+
+              <div className="flex items-center gap-3 flex-wrap">{/* Animation Toggle */}
+                <button
+                  onClick={() => setAnimatePulse(!animatePulse)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                    animatePulse ? 'bg-blue-600 text-white border-blue-600 shadow-sm' : 'bg-slate-100 text-slate-600 border-slate-300'
+                  }`}
+                >
+                  ⚡ Flow Animation
+                </button>
+
+                {/* Reset Pin */}
+                {pinned && (
+                  <button
+                    onClick={() => setPinned(null)}
+                    className="px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-500 text-white shadow-sm hover:bg-amber-600"
+                  >
+                    🔄 Reset Pin
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Background Grid Pattern */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#cbd5e125_1px,transparent_1px),linear-gradient(to_bottom,#cbd5e125_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+
+            {/* SVG Bezier Lines Overlay */}
+            <svg className="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible">
+              <defs>
+                {data.los.map((lo) => (
+                  <linearGradient id={`grad-${lo.id}`} key={lo.id} x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor={lo.color} stopOpacity="1" />
+                    <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.9" />
+                  </linearGradient>
+                ))}
+              </defs>
+
+              {/* Background Paths */}
+              {paths.map((p) => {
+                const active = isPathActive(p.asgId, p.loId);
+                if (active) return null;
+                return (
+                  <path
+                    key={`bg-${p.id}`}
+                    d={p.pathD}
+                    fill="none"
+                    stroke="#E2E8F0"
+                    strokeWidth="1.5"
+                    strokeOpacity="0.6"
+                  />
+                );
+              })}
+
+              {/* Active Foreground Paths */}
+              {paths.map((p) => {
+                const active = isPathActive(p.asgId, p.loId);
+                if (!active) return null;
+                return (
+                  <g key={`fg-${p.id}`}>
+                    <path
+                      d={p.pathD}
+                      fill="none"
+                      stroke={p.color}
+                      strokeWidth="3.5"
+                      strokeOpacity="0.3"
+                    />
+                    <path
+                      d={p.pathD}
+                      fill="none"
+                      stroke={`url(#grad-${p.loId})`}
+                      strokeWidth="2.5"
+                      className={animatePulse ? 'animate-flow' : ''}
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+
+            {/* Two Columns Grid */}
+            <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+              
+              {/* Left Column: Learning Outcomes */}
+              <div className="lg:col-span-5 space-y-3.5">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                  <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                    <span>{lang === 'ko' ? '학습 성과 (LOs)' : 'Learning Outcomes (LOs)'}</span>
+                    <span className="text-slate-400">({data.los.length})</span>
+                  </h3>
+                  <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">LO Focus</span>
+                </div>
+
+                {data.los.map((lo) => {
+                  const active = isLoActive(lo.id);
+                  const isPinned = pinned?.type === 'lo' && pinned.id === lo.id;
+                  const connectedAsgs = data.assignments.filter((a) => a.learningOutcomes.includes(lo.id));
+
+                  return (
+                    <div
+                      key={lo.id}
+                      ref={(el) => (loRefs.current[lo.id] = el)}
+                      onMouseEnter={() => setHoveredLo(lo.id)}
+                      onMouseLeave={() => setHoveredLo(null)}
+                      onClick={() => {
+                        if (isPinned) setPinned(null);
+                        else setPinned({ type: 'lo', id: lo.id });
+                      }}
+                      className={`group relative p-3.5 sm:p-4 rounded-xl border cursor-pointer transition-all duration-200 ${
+                        isPinned
+                          ? 'bg-emerald-50/90 border-emerald-500 ring-2 ring-emerald-500/50 shadow-md'
+                          : active
+                          ? 'bg-white border-slate-300 hover:border-emerald-400 hover:bg-emerald-50/30 shadow-sm'
+                          : 'bg-slate-50/50 border-slate-200 opacity-40 hover:opacity-80'
+                      }`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <span
+                          className="px-2.5 py-1 text-xs font-black rounded-lg text-white shadow-sm shrink-0"
+                          style={{ backgroundColor: lo.color }}
+                        >
+                          {lo.id}
+                        </span>
+
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-sm font-black text-slate-900 group-hover:text-blue-600 leading-snug">
+                            {lang === 'ko' ? lo.titleKo : lo.titleEn}
+                          </h4>
+
+                          <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
+                            <span className="text-[10px] font-bold text-slate-400 uppercase">Mapped Tasks:</span>
+                            {connectedAsgs.map((a) => (
+                              <span
+                                key={a.id}
+                                className={`px-2 py-0.5 text-[10px] font-extrabold rounded border ${
+                                  activeAsgId === a.id ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-100 text-slate-700 border-slate-200'
+                                }`}
+                              >
+                                {(lang === 'ko' ? a.titleKo : a.titleEn).split(':')[0].replace(/Assignment\s*/i, 'A')}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Right Column: Course Assignments */}
+              <div className="lg:col-span-5 lg:col-start-8 space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                  <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                    <span>{lang === 'ko' ? '수업 과제 (Assignments)' : 'Course Assignments'}</span>
+                    <span className="text-slate-400">({data.assignments.length})</span>
+                  </h3>
+                  <span className="text-[10px] bg-slate-200 text-slate-600 font-bold px-2 py-0.5 rounded">Timeline & Weight</span>
+                </div>
+
+                {data.assignments.map((asg) => {
+                  const active = isAsgActive(asg);
+                  const isPinned = pinned?.type === 'asg' && pinned.id === asg.id;
+
+                  return (
+                    <div
+                      key={asg.id}
+                      ref={(el) => (asgRefs.current[asg.id] = el)}
+                      onMouseEnter={() => setHoveredAsg(asg.id)}
+                      onMouseLeave={() => setHoveredAsg(null)}
+                      onClick={() => {
+                        if (isPinned) setPinned(null);
+                        else setPinned({ type: 'asg', id: asg.id });
+                      }}
+                      className={`group relative p-2.5 sm:p-3 rounded-xl border cursor-pointer transition-all duration-200 ${
+                        isPinned
+                          ? 'bg-blue-50/90 border-blue-500 ring-2 ring-blue-500/50 shadow-md'
+                          : active
+                          ? 'bg-white border-slate-300 hover:border-blue-400 hover:bg-blue-50/40 shadow-sm'
+                          : 'bg-slate-50/50 border-slate-200 opacity-40 hover:opacity-80'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2.5">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap mb-1">
+                            <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-100 text-slate-700 border border-slate-200">
+                              {asg.timelineText}
+                            </span>
+                            <span className={`px-2 py-0.5 text-[10px] font-bold rounded ${
+                              asg.isFormative ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-indigo-100 text-indigo-800 border border-indigo-300'
+                            }`}>
+                              {asg.weightText}
+                            </span>
+                          </div>
+
+                          <h4 className="text-xs sm:text-sm font-black text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">
+                            {lang === 'ko' ? asg.titleKo : asg.titleEn}
+                          </h4>
+                        </div>
+
+                        {/* Linked LO Badges */}
+                        <div className="flex flex-col gap-1 items-end shrink-0">
+                          {asg.learningOutcomes.map((loId) => {
+                            const loObj = data.los.find((l) => l.id === loId);
+                            if (!loObj) return null;
+                            const loHighlight = activeLoId === loId;
+
+                            return (
+                              <span
+                                key={loId}
+                                className={`px-2 py-0.5 text-[10px] font-extrabold rounded border ${
+                                  loHighlight ? 'scale-105 shadow-sm' : ''
+                                }`}
+                                style={{
+                                  backgroundColor: `${loObj.color}15`,
+                                  borderColor: loObj.color,
+                                  color: loObj.color,
+                                }}
+                              >
+                                {loId}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
